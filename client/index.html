@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ROOMBLAST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+
+  <!-- HOME SCREEN -->
+  <div id="screen-home" class="screen screen--active">
+    <div class="home-layout">
+      <div class="home-left">
+        <div class="home-hero">
+          <h1 class="logo">ROOM<span>BLAST</span></h1>
+          <p class="tagline">6 party games. One room. Real time.</p>
+          <div class="home-actions">
+            <button id="btn-create" class="btn-primary btn-large">Create Room</button>
+            <button id="btn-join" class="btn-secondary btn-large">Join Room</button>
+          </div>
+          <div id="home-error" class="form-error hidden"></div>
+          <div id="ai-status-badge" class="ai-status-badge hidden"></div>
+        </div>
+      </div>
+      <div class="home-right">
+        <div class="home-games-grid">
+          <div class="home-game-card" data-color="voltdraw">
+            <span class="home-game-icon">🎨</span>
+            <div class="home-game-info">
+              <strong>VoltDraw</strong>
+              <span>Draw with a twist</span>
+              <span class="home-game-players">2–8 players</span>
+            </div>
+          </div>
+          <div class="home-game-card" data-color="truthbomb">
+            <span class="home-game-icon">💣</span>
+            <div class="home-game-info">
+              <strong>TruthBomb</strong>
+              <span>Real facts, fake suspects</span>
+              <span class="home-game-players">3–8 players</span>
+            </div>
+          </div>
+          <div class="home-game-card" data-color="chainword">
+            <span class="home-game-icon">🔗</span>
+            <div class="home-game-info">
+              <strong>ChainWord</strong>
+              <span>Word association race</span>
+              <span class="home-game-players">2–6 players</span>
+            </div>
+          </div>
+          <div class="home-game-card" data-color="reflexwar">
+            <span class="home-game-icon">⚡</span>
+            <div class="home-game-info">
+              <strong>ReflexWar</strong>
+              <span>Tap fast. Or don't.</span>
+              <span class="home-game-players">2–8 players</span>
+            </div>
+          </div>
+          <div class="home-game-card" data-color="alibi">
+            <span class="home-game-icon">🕵️</span>
+            <div class="home-game-info">
+              <strong>Alibi</strong>
+              <span>Find the suspect</span>
+              <span class="home-game-players">4–8 players</span>
+            </div>
+          </div>
+          <div class="home-game-card" data-color="echomind">
+            <span class="home-game-icon">🧠</span>
+            <div class="home-game-info">
+              <strong>EchoMind</strong>
+              <span>Cooperative memory</span>
+              <span class="home-game-players">2–6 players</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE SCREEN -->
+  <div id="screen-create" class="screen">
+    <div class="form-screen">
+      <button class="btn-back" id="btn-back-create">← Back</button>
+      <h2>Create a Room</h2>
+      <div class="form-group">
+        <label for="create-name">Your Name</label>
+        <input id="create-name" type="text" maxlength="20" placeholder="Enter your name" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label>Pick Your Avatar</label>
+        <div class="avatar-grid" id="create-avatar-grid"></div>
+      </div>
+      <button id="btn-create-confirm" class="btn-primary btn-large">Create Room</button>
+      <div id="create-error" class="form-error hidden"></div>
+    </div>
+  </div>
+
+  <!-- JOIN SCREEN -->
+  <div id="screen-join" class="screen">
+    <div class="form-screen">
+      <button class="btn-back" id="btn-back-join">← Back</button>
+      <h2>Join a Room</h2>
+      <div class="form-group">
+        <label for="join-code">Room Code</label>
+        <input id="join-code" type="text" maxlength="6" placeholder="XXXXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.2em;font-size:1.5rem">
+      </div>
+      <div class="form-group">
+        <label for="join-name">Your Name</label>
+        <input id="join-name" type="text" maxlength="20" placeholder="Enter your name" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label>Pick Your Avatar</label>
+        <div class="avatar-grid" id="join-avatar-grid"></div>
+      </div>
+      <button id="btn-join-confirm" class="btn-primary btn-large">Join Room</button>
+      <div id="join-error" class="form-error hidden"></div>
+    </div>
+  </div>
+
+  <!-- LOBBY SCREEN -->
+  <div id="screen-lobby" class="screen">
+    <div class="lobby">
+      <div class="lobby-header">
+        <div class="lobby-code-area">
+          <span class="lobby-code-label">Room Code</span>
+          <span id="room-code-display" class="lobby-code">------</span>
+          <button id="btn-copy-code" class="btn-ghost">Copy Link</button>
+        </div>
+        <div id="qr-container" class="qr-container"></div>
+      </div>
+      <div class="lobby-body">
+        <div class="lobby-players">
+          <h3>Players (<span id="player-count">0</span>)</h3>
+          <div id="player-list" class="player-list"></div>
+        </div>
+        <div id="host-controls" class="host-controls" style="display:none">
+          <h3>Choose a Game</h3>
+          <div id="game-selector" class="game-selector"></div>
+          <button id="btn-start-game" class="btn-primary btn-large" disabled>Start Game</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="game-topbar">
+      <button id="btn-back-to-lobby" class="btn-ghost">← Lobby</button>
+      <span id="game-title-bar" class="game-title-bar"></span>
+      <div id="game-score-bar" class="game-score-bar"></div>
+    </div>
+    <div id="game-container" class="game-container"></div>
+  </div>
+
+  <!-- SCOREBOARD SCREEN -->
+  <div id="screen-scoreboard" class="screen">
+    <div class="scoreboard">
+      <h2>Game Over!</h2>
+      <div id="scoreboard-mvp" class="scoreboard-mvp"></div>
+      <div id="scoreboard-list" class="scoreboard-list"></div>
+      <div class="scoreboard-actions">
+        <button id="btn-play-again" class="btn-primary btn-large">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONNECTION INDICATOR -->
+  <div id="connection-indicator" class="connection-indicator connection-indicator--disconnected hidden">
+    <span>Reconnecting…</span>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="assets/qrcode.js"></script>
+  <script src="assets/avatars.js"></script>
+  <script src="js/wsClient.js"></script>
+  <script src="js/stateStore.js"></script>
+  <script src="js/screenManager.js"></script>
+  <script src="js/lobby.js"></script>
+  <script src="js/games/voltdraw.js"></script>
+  <script src="js/games/truthbomb.js"></script>
+  <script src="js/games/chainword.js"></script>
+  <script src="js/games/reflexwar.js"></script>
+  <script src="js/games/alibi.js"></script>
+  <script src="js/games/echomind.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

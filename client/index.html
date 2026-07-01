@@ -14,7 +14,7 @@
       <div class="home-left">
         <div class="home-hero">
           <h1 class="logo">ROOM<span>BLAST</span></h1>
-          <p class="tagline">6 party games. One room. Real time.</p>
+          <p class="tagline">9 party games. One room. Real time.</p>
           <div class="home-actions">
             <button id="btn-create" class="btn-primary btn-large">Create Room</button>
             <button id="btn-join" class="btn-secondary btn-large">Join Room</button>
@@ -25,54 +25,15 @@
       </div>
       <div class="home-right">
         <div class="home-games-grid">
-          <div class="home-game-card" data-color="voltdraw">
-            <span class="home-game-icon">🎨</span>
-            <div class="home-game-info">
-              <strong>VoltDraw</strong>
-              <span>Draw with a twist</span>
-              <span class="home-game-players">2–8 players</span>
-            </div>
-          </div>
-          <div class="home-game-card" data-color="truthbomb">
-            <span class="home-game-icon">💣</span>
-            <div class="home-game-info">
-              <strong>TruthBomb</strong>
-              <span>Real facts, fake suspects</span>
-              <span class="home-game-players">3–8 players</span>
-            </div>
-          </div>
-          <div class="home-game-card" data-color="chainword">
-            <span class="home-game-icon">🔗</span>
-            <div class="home-game-info">
-              <strong>ChainWord</strong>
-              <span>Word association race</span>
-              <span class="home-game-players">2–6 players</span>
-            </div>
-          </div>
-          <div class="home-game-card" data-color="reflexwar">
-            <span class="home-game-icon">⚡</span>
-            <div class="home-game-info">
-              <strong>ReflexWar</strong>
-              <span>Tap fast. Or don't.</span>
-              <span class="home-game-players">2–8 players</span>
-            </div>
-          </div>
-          <div class="home-game-card" data-color="alibi">
-            <span class="home-game-icon">🕵️</span>
-            <div class="home-game-info">
-              <strong>Alibi</strong>
-              <span>Find the suspect</span>
-              <span class="home-game-players">4–8 players</span>
-            </div>
-          </div>
-          <div class="home-game-card" data-color="echomind">
-            <span class="home-game-icon">🧠</span>
-            <div class="home-game-info">
-              <strong>EchoMind</strong>
-              <span>Cooperative memory</span>
-              <span class="home-game-players">2–6 players</span>
-            </div>
-          </div>
+          <div class="home-game-card" data-color="voltdraw"><span class="home-game-icon">🎨</span><div class="home-game-info"><strong>VoltDraw</strong><span>Draw &amp; guess with AI</span><span class="home-game-players">2–8</span></div></div>
+          <div class="home-game-card" data-color="truthbomb"><span class="home-game-icon">💣</span><div class="home-game-info"><strong>TruthBomb</strong><span>Real facts, fake suspects</span><span class="home-game-players">3–8</span></div></div>
+          <div class="home-game-card" data-color="chainword"><span class="home-game-icon">🔗</span><div class="home-game-info"><strong>ChainWord</strong><span>Word chain &amp; sabotage</span><span class="home-game-players">2–6</span></div></div>
+          <div class="home-game-card" data-color="reflexwar"><span class="home-game-icon">⚡</span><div class="home-game-info"><strong>ReflexWar</strong><span>Tap fast. Or don't.</span><span class="home-game-players">2–8</span></div></div>
+          <div class="home-game-card" data-color="alibi"><span class="home-game-icon">🕵️</span><div class="home-game-info"><strong>Alibi</strong><span>Find the suspect</span><span class="home-game-players">4–8</span></div></div>
+          <div class="home-game-card" data-color="echomind"><span class="home-game-icon">🧠</span><div class="home-game-info"><strong>EchoMind</strong><span>Cooperative memory</span><span class="home-game-players">2–6</span></div></div>
+          <div class="home-game-card" data-color="typerace"><span class="home-game-icon">⌨️</span><div class="home-game-info"><strong>TypeRace</strong><span>Typing speed race</span><span class="home-game-players">2–6</span></div></div>
+          <div class="home-game-card" data-color="worduel"><span class="home-game-icon">📖</span><div class="home-game-info"><strong>WordDuel</strong><span>Pick the right definition</span><span class="home-game-players">2–8</span></div></div>
+          <div class="home-game-card" data-color="tictactoe"><span class="home-game-icon">❌</span><div class="home-game-info"><strong>TicTacToe</strong><span>Classic 3-in-a-row</span><span class="home-game-players">2 only</span></div></div>
         </div>
       </div>
     </div>
@@ -136,7 +97,8 @@
         </div>
         <div id="host-controls" class="host-controls" style="display:none">
           <h3>Choose a Game</h3>
-          <div id="game-selector" class="game-selector"></div>
+          <div id="game-selector" class="game-selector-grid"></div>
+          <div id="game-settings-panel" class="game-settings-panel"></div>
           <button id="btn-start-game" class="btn-primary btn-large" disabled>Start Game</button>
         </div>
       </div>
@@ -156,7 +118,7 @@
   <!-- SCOREBOARD SCREEN -->
   <div id="screen-scoreboard" class="screen">
     <div class="scoreboard">
-      <h2>Game Over!</h2>
+      <h2>🏆 Game Over!</h2>
       <div id="scoreboard-mvp" class="scoreboard-mvp"></div>
       <div id="scoreboard-list" class="scoreboard-list"></div>
       <div class="scoreboard-actions">
@@ -166,7 +128,7 @@
   </div>
 
   <!-- CONNECTION INDICATOR -->
-  <div id="connection-indicator" class="connection-indicator connection-indicator--disconnected hidden">
+  <div id="connection-indicator" class="connection-indicator hidden">
     <span>Reconnecting…</span>
   </div>
 
@@ -183,6 +145,9 @@
   <script src="js/games/reflexwar.js"></script>
   <script src="js/games/alibi.js"></script>
   <script src="js/games/echomind.js"></script>
+  <script src="js/games/typerace.js"></script>
+  <script src="js/games/worduel.js"></script>
+  <script src="js/games/tictactoe.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

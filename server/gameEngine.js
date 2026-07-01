@@ -6,10 +6,13 @@ const ChainWord = require('./games/chainword.js');
 const ReflexWar = require('./games/reflexwar.js');
 const Alibi = require('./games/alibi.js');
 const EchoMind = require('./games/echomind.js');
+const TypeRace = require('./games/typerace.js');
+const WordDuel = require('./games/worduel.js');
+const TicTacToe = require('./games/tictactoe.js');
 const { broadcastToRoom, broadcastToRoomExcept, sendToPlayer } = require('./broadcastSystem.js');
 const { getScores, buildSessionSummary } = require('./scoreManager.js');
 
-const GAME_CLASSES = { voltdraw: VoltDraw, truthbomb: TruthBomb, chainword: ChainWord, reflexwar: ReflexWar, alibi: Alibi, echomind: EchoMind };
+const GAME_CLASSES = { voltdraw: VoltDraw, truthbomb: TruthBomb, chainword: ChainWord, reflexwar: ReflexWar, alibi: Alibi, echomind: EchoMind, typerace: TypeRace, worduel: WordDuel, tictactoe: TicTacToe };
 
 function setupGameEngine(state) {
   const { rooms, connections } = state;
@@ -41,7 +44,8 @@ function setupGameEngine(state) {
       roomCode, room, broadcast,
       (msg) => { /* broadcastExcept: filled per-game if needed */ },
       sendFn,
-      () => endGame(roomCode)
+      () => endGame(roomCode),
+      room.gameSettings || {}
     );
 
     // Override broadcastExcept to be flexible — games that need it set drawerId etc. themselves

@@ -731,3 +731,125 @@ label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bot
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ============================================================
+   GAME SELECTOR GRID (lobby)
+   ============================================================ */
+.game-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.game-card-grid {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.7rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  position: relative;
+}
+.game-card-grid:hover { border-color: var(--game-color, var(--accent)); background: rgba(255,255,255,0.04); transform: translateY(-2px); }
+.game-card-grid--selected { border-color: var(--game-color, var(--accent)); background: rgba(255,255,255,0.06); }
+.gcg-icon { font-size: 1.8rem; }
+.gcg-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.gcg-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
+.gcg-players { font-size: 0.68rem; color: var(--game-color, var(--accent)); font-weight: 600; margin-top: 0.1rem; }
+
+/* Game Settings Panel */
+.game-settings-panel { margin-bottom: 1rem; }
+.settings-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 0.6rem; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem; }
+.setting-label { font-size: 0.85rem; color: var(--text); }
+.setting-select { width: auto; font-size: 0.9rem; padding: 0.3em 0.6em; }
+
+/* ============================================================
+   TYPERACE
+   ============================================================ */
+.typerace { display: flex; flex-direction: column; padding: 1.5rem; max-width: 700px; margin: auto; width: 100%; gap: 1rem; }
+.tr-header { font-size: 1.2rem; font-weight: 700; text-align: center; }
+.tr-sentence { font-size: 1.3rem; line-height: 1.7; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; min-height: 3.5rem; letter-spacing: 0.02em; font-family: monospace; }
+.tr-input-wrap input { font-size: 1.1rem; font-family: monospace; }
+.tr-wpm { font-size: 1rem; font-weight: 700; color: var(--success); text-align: center; }
+.tr-results { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
+.tr-result-header { font-weight: 700; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.3rem; }
+.tr-result-row { display: flex; align-items: center; gap: 0.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.5rem 0.8rem; }
+.tr-place { font-weight: 800; font-size: 1rem; min-width: 1.8rem; }
+.tr-wpm-badge { margin-left: auto; color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+.tr-correct { color: var(--success); }
+.tr-wrong { color: var(--danger); text-decoration: underline; }
+.tr-cursor { background: var(--accent); color: #fff; border-radius: 2px; }
+
+/* ============================================================
+   WORDUEL
+   ============================================================ */
+.worduel { display: flex; flex-direction: column; padding: 1.5rem; max-width: 600px; margin: auto; width: 100%; gap: 0.8rem; }
+.wd-round { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+.wd-timer { font-size: 2rem; font-weight: 900; color: var(--accent); text-align: center; }
+.wd-word { font-size: 2.2rem; font-weight: 900; text-align: center; letter-spacing: 0.04em; }
+.wd-instruct { color: var(--text-muted); text-align: center; font-size: 0.9rem; }
+.wd-options { display: flex; flex-direction: column; gap: 0.6rem; }
+.wd-opt-btn {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.8em 1.1em;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition), background var(--transition);
+}
+.wd-opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-glow); }
+.wd-opt-btn--selected { border-color: var(--accent); background: var(--accent-glow); }
+.wd-opt-btn--correct { border-color: var(--success); background: rgba(46,204,113,0.12); color: var(--success); }
+.wd-opt-btn--wrong { border-color: var(--danger); background: rgba(231,76,60,0.08); opacity: 0.6; }
+.wd-feedback { min-height: 1.4rem; font-size: 0.9rem; color: var(--text-muted); text-align: center; }
+
+/* ============================================================
+   TICTACTOE
+   ============================================================ */
+.ttt { display: flex; flex-direction: column; align-items: center; padding: 1.5rem; gap: 1rem; }
+.ttt-status { font-size: 1.2rem; font-weight: 700; text-align: center; min-height: 2rem; }
+.ttt-status--myturn { color: var(--accent); }
+.ttt-scores { font-size: 0.9rem; color: var(--text-muted); text-align: center; }
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  width: min(320px, 90vw);
+  aspect-ratio: 1;
+}
+.ttt-cell {
+  background: var(--surface);
+  border: none;
+  border-radius: 6px;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ttt-cell:hover:not(:disabled):not([data-symbol]) { background: var(--surface2); transform: scale(1.04); }
+.ttt-cell.ttt-x { color: var(--game-voltdraw, #e74c3c); }
+.ttt-cell.ttt-o { color: var(--game-alibi, #2980b9); }
+.ttt-cell:disabled { cursor: default; }
+.ttt-result { font-size: 1.2rem; font-weight: 700; padding: 0.6rem 1.2rem; border-radius: var(--radius-sm); text-align: center; }
+.ttt-win  { background: rgba(46,204,113,0.15); color: var(--success); border: 2px solid var(--success); }
+.ttt-lose { background: rgba(231,76,60,0.08); color: var(--danger); border: 2px solid var(--danger); }
+.ttt-draw { background: var(--surface2); color: var(--text-muted); border: 2px solid var(--border); }
+.ttt-result.hidden { display: none; }

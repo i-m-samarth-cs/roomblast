@@ -71,6 +71,7 @@ function setupRoomManager(state) {
       players: new Map([[playerId, player]]),
       gameState: null, currentGame: null,
       settings: { maxPlayers: MAX_PLAYERS, allowSpectators: false },
+      gameSettings: {},
       sessionScores: new Map([[playerId, 0]]),
     };
 
@@ -154,7 +155,20 @@ function setupRoomManager(state) {
     if (!VALID_GAMES.includes(payload.gameName)) { send(ws, { type: 'system:error', payload: { code: 'INVALID_GAME', message: 'Unknown game' } }); return; }
 
     room.currentGame = payload.gameName;
+    // Reset settings to defaults when game changes
+    room.gameSettings = {};
     broadcastToRoom(rooms, connections, room.roomCode, { type: 'room:game-selected', payload: { gameName: payload.gameName } });
+  }
+
+  function handleUpdateSettings(ws, payload) {
+    const playerId = ws.connectionId;
+    const room = findRoomByPlayer(playerId);
+    if (!room) return;
+    if (room.hostId !== playerId) return;
+    if (room.gameState !== null) return;
+    // Merge settings (validated by game engine on start)
+    room.gameSettings = { ...(room.gameSettings || {}), ...payload.settings };
+    broadcastToRoom(rooms, connections, room.roomCode, { type: 'room:settings-update', payload: { settings: room.gameSettings } });
   }
 
   function handleStartGame(ws) {
@@ -267,7 +281,7 @@ function setupRoomManager(state) {
     };
   }
 
-  return { handleCreate, handleJoin, handleLeave, handleSelectGame, handleStartGame, handleEndGame, handleReadyToggle, removePlayer, findRoomByPlayer, publicRoomState, getRoomInfo };
+  return { handleCreate, handleJoin, handleLeave, handleSelectGame, handleStartGame, handleEndGame, handleReadyToggle, handleUpdateSettings, removePlayer, findRoomByPlayer, publicRoomState, getRoomInfo };
 }
 
 module.exports = { setupRoomManager };

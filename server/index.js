@@ -74,6 +74,7 @@ state.messageRouter = function (ws, message) {
     case 'room:join': roomManager.handleJoin(ws, payload); break;
     case 'room:leave': roomManager.handleLeave(ws); break;
     case 'room:select-game': roomManager.handleSelectGame(ws, payload); break;
+    case 'room:update-settings': roomManager.handleUpdateSettings(ws, payload); break;
     case 'room:start-game': roomManager.handleStartGame(ws); break;
     case 'room:end-game': roomManager.handleEndGame(ws); break;
     case 'room:ready-toggle': roomManager.handleReadyToggle(ws); break;

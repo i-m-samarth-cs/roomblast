@@ -16,6 +16,9 @@ const GAME_MODULES = {
   reflexwar: reflexwarGame,
   alibi:     alibiGame,
   echomind:  echomindGame,
+  typerace:  typeraceGame,
+  worduel:   worduelGame,
+  tictactoe: tictactoeGame,
 };
 
 let activeGameModule = null;
@@ -225,7 +228,7 @@ function _launchGame(gameName) {
 
   const container = document.getElementById('game-container');
   const titleBar = document.getElementById('game-title-bar');
-  const gameLabels = { voltdraw: 'VoltDraw', truthbomb: 'TruthBomb', chainword: 'ChainWord', reflexwar: 'ReflexWar', alibi: 'Alibi', echomind: 'EchoMind' };
+  const gameLabels = { voltdraw: 'VoltDraw', truthbomb: 'TruthBomb', chainword: 'ChainWord', reflexwar: 'ReflexWar', alibi: 'Alibi', echomind: 'EchoMind', typerace: 'TypeRace', worduel: 'WordDuel', tictactoe: 'TicTacToe' };
   if (titleBar) titleBar.textContent = gameLabels[gameName] || gameName;
 
   mod.init(container);

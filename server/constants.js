@@ -8,7 +8,7 @@ const RECONNECT_WINDOW_MS = 30000;
 const HEARTBEAT_INTERVAL_MS = 20000;
 const HEARTBEAT_TIMEOUT_MS = 10000;
 
-const VALID_GAMES = ['voltdraw', 'truthbomb', 'chainword', 'reflexwar', 'alibi', 'echomind'];
+const VALID_GAMES = ['voltdraw', 'truthbomb', 'chainword', 'reflexwar', 'alibi', 'echomind', 'typerace', 'worduel', 'tictactoe'];
 
 const VALID_AVATARS = [
   '🦊','🐼','🦁','🐸','🦄','🐙','🦋','🐢','🦀','🦩','🐝','🦔'

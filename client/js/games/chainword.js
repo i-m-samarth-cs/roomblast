@@ -118,22 +118,39 @@ const chainwordGame = (() => {
   }
 
   function onRoundEnd(data) {
+    // After a word is resolved, re-open the submission window
     _phase = 'playing';
+    _windowOpen = true;
+
     if (data.chain) { _chain = data.chain; _renderChain(_chain); }
+
+    // Re-enable input
+    document.getElementById('cw-input-row')?.classList.remove('hidden');
+    document.getElementById('cw-challenge-area')?.classList.add('hidden');
+
+    // Re-enable vote buttons for next round
+    const acceptBtn = document.getElementById('cw-accept');
+    const rejectBtn = document.getElementById('cw-reject');
+    if (acceptBtn) acceptBtn.disabled = false;
+    if (rejectBtn) rejectBtn.disabled = false;
 
     const result = document.getElementById('cw-result');
     if (result) {
       result.classList.remove('hidden');
+      const submitterName = data.playerName || store.players.find(p => p.id === data.playerId)?.name || 'Unknown';
       if (data.accepted) {
-        result.textContent = `✅ "${_esc(data.word)}" accepted! +${data.points} pts`;
+        result.innerHTML = `✅ <strong>${_esc(submitterName)}</strong> added "<strong>${_esc(data.word)}</strong>" +${data.points} pts`;
       } else {
-        result.textContent = `❌ "${_esc(data.word)}" ${data.reason === 'duplicate' ? 'is a duplicate!' : 'was rejected!'} -100 pts`;
+        result.innerHTML = `❌ "<strong>${_esc(data.word)}</strong>" ${data.reason === 'duplicate' ? 'is a duplicate!' : 'was rejected!'} (-100 pts)`;
       }
       setTimeout(() => result.classList.add('hidden'), 2500);
     }
 
     const breaksEl = document.getElementById('cw-breaks');
     if (breaksEl) breaksEl.textContent = `💥 Breaks: ${data.breaks} / 3`;
+
+    const statusEl = document.getElementById('cw-status');
+    if (statusEl) statusEl.textContent = '⚡ Window open — submit now!';
   }
 
   function onAction(data) {
